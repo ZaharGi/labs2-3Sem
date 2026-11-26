@@ -34,6 +34,7 @@ void runSetOperations() {
     cout << "Элементы 2-го мн-ва (end для конца): ";
     while (cin >> val && val != "end") setB.add(val);
 
+<<<<<<< Updated upstream
     cout << "Множество A: { "; setA.forEach([](const string& v, const string&){ cout << v << " "; }); cout << "}\n";
     cout << "Множество B: { "; setB.forEach([](const string& v, const string&){ cout << v << " "; }); cout << "}\n";
 
@@ -45,4 +46,32 @@ void runSetOperations() {
 
     HashSet diff = setDifference(setA, setB);
     cout << "Разность: { "; diff.forEach([](const string& v, const string&){ cout << v << " "; }); cout << "}\n";
+=======
+    cout << "Множество A: { ";
+    setA.forEach([](const string& v, const string&) { cout << v << " "; });
+    cout << "}\n";
+
+    cout << "Множество B: { ";
+    setB.forEach([](const string& v, const string&) { cout << v << " "; });
+    cout << "}\n";
+
+    HashSet uni;
+    setA.forEach([&](const string& v, const string&) { uni.add(v); });
+    setB.forEach([&](const string& v, const string&) { uni.add(v); });
+    cout << "Объединение (A U B): { ";
+    uni.forEach([](const string& v, const string&) { cout << v << " "; });
+    cout << "}\n";
+
+    HashSet inter;
+    setA.forEach([&](const string& v, const string&) { if (setB.at(v)) inter.add(v); });
+    cout << "Пересечение (A ∩ B): { ";
+    inter.forEach([](const string& v, const string&) { cout << v << " "; });
+    cout << "}\n";
+
+    HashSet diff;
+    setA.forEach([&](const string& v, const string&) { if (!setB.at(v)) diff.add(v); });
+    cout << "Разность (A \\ B): { ";
+    diff.forEach([](const string& v, const string&) { cout << v << " "; });
+    cout << "}\n";
+>>>>>>> Stashed changes
 }

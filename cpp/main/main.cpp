@@ -8,7 +8,6 @@
 #include "array.h"
 #include "tree.h"
 #include "lru.h"
-
 using namespace std;
 
 string infixToPostfix(const string& expr);
@@ -17,6 +16,8 @@ void runSetOperations();
 void runPatternMatch();
 void runTreeTask();
 void runRomanTask();
+void runLRUTask();
+void runBenchmark();
 
 enum class MenuOption {
     Exit = 0,
@@ -26,7 +27,8 @@ enum class MenuOption {
     ArrayPatternMatch = 4,
     TreeAVLCheck = 5,
     RomanConversion = 6,
-    LRUCache = 7
+    LRUCache = 7,
+    Benchmark = 8
 };
 
 void printMenu() {
@@ -37,6 +39,7 @@ void printMenu() {
     cout << "5. Дерево\n";
     cout << "6. Хеш-таблица\n";
     cout << "7. LRU-кэш\n";
+    cout << "8. Эмпирический анализ хэш-таблицы\n";
     cout << "0. Выход\n";
     cout << "Выберите задание: ";
 }
@@ -64,9 +67,9 @@ int main(int argc, char* argv[]) {
             cin.ignore(10000, '\n');
             continue;
         }
-        
+
         MenuOption choice = static_cast<MenuOption>(inputChoice);
-        cin.ignore(); 
+        cin.ignore();
 
         switch (choice) {
             case MenuOption::Exit:
@@ -106,6 +109,10 @@ int main(int argc, char* argv[]) {
 
             case MenuOption::LRUCache:
                 runLRUTask();
+                break;
+
+            case MenuOption::Benchmark:
+                runBenchmark();
                 break;
 
             default:
